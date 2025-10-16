@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Profil Mahasiswa - Alya Defira Subiantoro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ------------------ (1) STYLES - preserve original styles exactly, plus additions ------------------ */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff0f6;
+      color: #333;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* === BACKGROUND PASTEL ANIMASI (ditambahkan) === */
+    .background-bubble {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      overflow: hidden;
+      z-index: -1; /* di belakang semua konten */
+      pointer-events: none;
+    }
+    .background-bubble .b {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.55;
+      filter: blur(10px);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(30vh) scale(0.9); opacity: .6; }
+      50% { transform: translateY(-20vh) scale(1.05); opacity: .9; }
+      100% { transform: translateY(-80vh) scale(1.2); opacity: 0; }
+    }
+    /* variasi bubble (size, pos, delay, duration, warna) */
+    .b.b1{ width:200px;height:200px; left:6%; top:65%; background:#ffd6e9; animation-duration:22s; animation-delay:0s; }
+    .b.b2{ width:260px;height:260px; left:52%; top:70%; background:#e0f7fa; animation-duration:28s; animation-delay:5s; }
+    .b.b3{ width:180px;height:180px; right:6%; top:60%; background:#fce4ec; animation-duration:24s; animation-delay:2s; }
+    .b.b4{ width:140px;height:140px; right:14%; top:80%; background:#fff9c4; animation-duration:26s; animation-delay:8s; }
+    .b.b5{ width:300px;height:300px; left:42%; top:30%; background:#e1bee7; animation-duration:30s; animation-delay:3s; }
+    .b.b6{ width:90px;height:90px; left:30%; top:85%; background:#ffdede; animation-duration:20s; animation-delay:1s; }
+
+    /* === HEADER PROFIL (ASLI - preserved) === */
+    .header {
+      text-align: center;
+      padding: 90px 20px 70px;
+      background: linear-gradient(135deg, #ffb6d9, #ffe6f2);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    /* gelembung animasi lembut di background (ASLI) */
+    .header::before, .header::after {
+      content: "";
+      position: absolute;
+      width: 200px; height: 200px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+    .header::before { top: 30px; left: 80px; animation-delay: 0s; }
+    .header::after { bottom: 50px; right: 100px; animation-delay: 2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+    }
+
+    /* wadah foto profil (ASLI) */
+    .profile-container { position: relative; display: inline-block; animation: slideUp 1.5s ease; }
+
+    /* efek glow lembut (ASLI) */
+    .profile-glow {
+      position: absolute;
+      width: 230px; height: 230px;
+      background: radial-gradient(circle, rgba(255,105,180,0.6), transparent 70%);
+      border-radius: 50%;
+      filter: blur(25px);
+      top: -20px; left: -20px;
+      z-index: 0;
+      animation: pulse 3s infinite ease-in-out;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 0.8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+
+    /* gambar profil - PRESERVED exactly but keep circle shape as you requested earlier */
+    .header img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .header img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 25px rgba(214, 51, 132, 0.6);
+    }
+
+    /* teks nama dan tagline (ASLI) */
+    .header h1 {
+      margin: 25px 0 10px;
+      font-size: 38px;
+      color: #b3126a;
+      text-shadow: 1px 2px 3px rgba(255, 255, 255, 0.8);
+      letter-spacing: 1px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    .header .tagline {
+      font-size: 18px;
+      color: #6a1a45;
+      font-weight: 500;
+      opacity: 0.9;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* === NAVBAR (ASLI) === */
+    .navbar {
+      background: #d63384;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .navbar a:hover {
+      color: #ffeef5;
+      font-size: 17px;
+    }
+
+    /* === SECTION UMUM (ASLI) === */
+    section {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      scroll-margin-top: 80px;
+      animation: fadeIn 1.2s ease-in-out;
+      background: transparent; /* keep original backgrounds for each section (set individually below) */
+    }
+    section h2 { color: #d63384; margin-top: 0; text-align: center; }
+
+    /* variasi background (ASLI preserved) */
+    #biodata { background: #d871a1; }
+    #tentang { background: #e4abc3; }
+    #jadwal { background: #f5a0cf; }
+    #sosmed { background: #fcd6eb; }
+
+    .biodata { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+    .biodata p { background: #fcbbde; padding: 12px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #f2b5d4; padding: 12px; text-align: center; vertical-align: top; }
+    th { background: #fcd6eb; }
+    tr:nth-child(even) { background: #ffeef5; }
+    tr:hover { background: #f9c6df; transition: 0.3s; }
+
+    .sosmed-container { display: flex; justify-content: center; gap: 25px; margin-top: 20px; }
+    .sosmed-container a { text-decoration: none; color: #d63384; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+    .sosmed-container a:hover { color: #b3126a; transform: scale(1.1); }
+    .sosmed-container img { width: 28px; height: 28px; }
+
+    .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+    .modal-content { background: #fff; padding: 20px; border-radius: 15px; max-width: 800px; width: 92%; text-align: center; animation: fadeIn 0.3s ease; }
+    .modal-content img { width: 200px; height: 200px; border-radius: 50%; border: 4px solid #d63384; object-fit: cover; }
+    .modal-content h2 { margin: 15px 0 5px; color: #b3126a; }
+    .modal-content p { font-size: 14px; color: #555; }
+    .close { position: absolute; top: 20px; right: 30px; font-size: 28px; font-weight: bold; color: white; cursor: pointer; }
+
+    /* === GALERI HOBI (DIPERBAIKI) === */
+#galeri { background: linear-gradient(135deg,#f8bfdb,#fff0f6); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+
+    /* ------------------ (3) ADDED: SPOTIFY PLAYER BUTTON (sticky) ------------------ */
+    .music-sticky {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255,240,246,0.95);
+      padding: 10px 12px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+    .music-sticky img { width:36px; height:36px; border-radius:8px; }
+    .music-sticky .label { color:#b3126a; font-weight:600; font-size:14px; margin-left:6px; }
+
+    /* responsive tweaks */
+    @media (max-width:600px){
+      .header { padding: 60px 16px 40px; }
+      .header img { width:160px; height:160px; }
+      .modal-content { padding: 14px; }
+      .gallery-grid img { height:120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== BACKGROUND ANIMASI (DITAMBAHKAN) ========== -->
+  <div class="background-bubble" aria-hidden="true">
+    <div class="b b1"></div>
+    <div class="b b2"></div>
+    <div class="b b3"></div>
+    <div class="b b4"></div>
+    <div class="b b5"></div>
+    <div class="b b6"></div>
+  </div>
+
+  <!-- =================== PRESERVED ORIGINAL CONTENT (unchanged) =================== -->
+
+  <!-- HEADER PROFIL -->
+  <div class="header">
+    <div class="profile-container">
+      <div class="profile-glow"></div>
+      <img id="profilePic" src="https://i.ibb.co.com/Nn1MmVgS/CONTOH-FOTOKU.jpg" alt="CONTOH-FOTOKU" >
+    </div>
+    <h1 id="nama">ALYA DEFIRA SUBIANTORO</h1>
+    <p class="tagline">Mahasiswa Informatika | Kreatif, Tekun, dan Visioner 💡</p>
+  </div>
+
+  <!-- MODAL FOTO -->
+  <div id="popup" class="modal">
+    <span class="close" id="closeBtn">&times;</span>
+    <div class="modal-content">
+      <img src="https://iili.io/KkQYDVR.md.jpg" alt="KkQYDVR.md.jpg" >
+      <p>"Belajar setiap hari untuk masa depan lebih baik."</p>
+    </div>
+  </div>
+
+  
+
+  <!-- NAVBAR -->
+<div class="navbar">
+  <a href="#biodata">Biodata</a>
+  <a href="#tentang">Tentang Saya</a>
+  <a href="#html">HTML, CSS & JS</a>
+  <a href="#cara-website">Cara Membuat Website</a>
+  <a href="#jadwal">Jadwal Perkuliahan</a>
+  <a href="#kesanpesan">Kesan & Pesan</a> <!-- ✅ diperbaiki -->
+  <a href="#sosmed">Sosial Media</a>
+</div>
+
+  <!-- BIODATA -->
+  <section id="biodata">
+    <h2>Biodata</h2>
+    <div class="biodata">
+      <p><b>NIM :</b> 241401032</p>
+      <p><b>KOM :</b> KOM B</p>
+      <p><b>Hobi :</b> Baking dan Membaca</p>
+      <p><b>Motto Hidup :</b> "Belajar setiap hari untuk masa depan lebih baik."</p>
+    </div>
+  </section>
+
+  <!-- TENTANG SAYA -->
+  <section id="tentang">
+    <h2>Tentang Saya</h2>
+    <p style="text-align: justify;">
+      Saya adalah seorang mahasiswa yang memiliki ketertarikan besar dalam bidang wirausaha, teknologi, dan kreativitas.
+      Minat saya pada wirausaha membuat saya bersemangat mencari peluang baru dan mengasah kemampuan untuk membangun sesuatu yang bermanfaat.
+      Di sisi lain, saya juga tertarik mendalami teknologi, khususnya pemrograman dan inovasi digital.
+      Kreativitas bagi saya adalah cara untuk menjembatani ide dengan kenyataan.
+      Dengan semangat pantang menyerah, saya berusaha memadukan wirausaha, teknologi, dan kreativitas agar dapat memberikan kontribusi positif dan menciptakan masa depan yang lebih baik.
+    </p>
+  </section>
+
+  
+<!-- GALERI HOBI -->
+<section id="galeri" style="background-color: #ffe6f2; padding: 40px 50px; border-radius: 18px; margin-top: 40px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+  <h2 style="color: #b3126a; text-align: center; margin-bottom: 10px; font-size: 26px;">Galeri Hobi</h2>
+  <p style="text-align: center; color: #444; margin-bottom: 30px;">Beberapa momen hobi saya yang menyenangkan.</p>
+
+  <div style="
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    justify-items: center;
+  ">
+    <!-- Baking -->
+    <div style="text-align: center; background-color: #fff; border-radius: 16px; padding: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);">
+      <img src="https://i.ibb.co.com/YstCL7j/baking.jpg" alt="baking"style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px;">
+      <div style="margin-top: 10px; font-weight: 600; color: #b3126a;">🍰 Baking</div>
+    </div>
+
+    <!-- Travelling -->
+    <div style="text-align: center; background-color: #fff; border-radius: 16px; padding: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);">
+      <img src="https://i.ibb.co.com/8LhZRFny/cthfotoku.jpg" alt="cthfotoku"style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px;">
+      <div style="margin-top: 10px; font-weight: 600; color: #b3126a;">✈️ Travelling</div>
+    </div>
+
+    <!-- Membaca Buku -->
+    <div style="text-align: center; background-color: #fff; border-radius: 16px; padding: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);">
+      <img src="https://iili.io/KkQx1Z7.md.jpg" alt="KkQx1Z7.md.jpg"style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px;">
+      <div style="margin-top: 10px; font-weight: 600; color: #b3126a;">📚 Membaca Buku</div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- HTML, CSS & JS (DIPERBAIKI DENGAN BACKGROUND PASTEL & RATA KANAN-KIRI) -->
+<section id="html" style="background-color: #fff7fb; padding: 35px 40px; border-radius: 18px; margin-top: 40px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+  <h2 style="color: #b3126a; text-align: center; margin-bottom: 25px; font-size: 26px;">HTML, CSS & JS</h2>
+
+  <div class="html-section html-box" style="background-color: #ffe9f3; padding: 20px 25px; border-radius: 12px; margin-bottom: 25px; text-align: justify; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+    <h3 style="color: #b3126a; margin-top: 0;">1. HTML (HyperText Markup Language)</h3>
+    <p style="line-height: 1.8; color: #333;">
+      HTML adalah dasar dari setiap website. Bisa dibilang, HTML itu “kerangka” atau “tulang” dari sebuah halaman web. 
+      Di dalamnya kita menentukan struktur konten, seperti judul, paragraf, gambar, tabel, dan tautan. 
+      Tanpa HTML, website gak akan punya bentuk atau isi — cuma halaman kosong saja. Jadi, HTML berfungsi untuk menampilkan apa yang ingin kita tampilkan di web.
+    </p>
+  </div>
+
+  <div class="css-section html-box" style="background-color: #eaf6ff; padding: 20px 25px; border-radius: 12px; margin-bottom: 25px; text-align: justify; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+    <h3 style="color: #b3126a; margin-top: 0;">2. CSS (Cascading Style Sheets)</h3>
+    <p style="line-height: 1.8; color: #333;">
+      Kalau HTML adalah kerangka, maka CSS adalah “pakaiannya”. CSS digunakan untuk mengatur tampilan agar website terlihat menarik — mulai dari warna, font, tata letak, hingga animasi sederhana. 
+      Dengan CSS, website yang awalnya polos bisa jadi lebih estetik, rapi, dan nyaman dilihat. 
+      CSS juga membuat tampilan web bisa menyesuaikan di berbagai ukuran layar, seperti di laptop atau HP.
+    </p>
+  </div>
+
+  <div class="js-section html-box" style="background-color: #fffbe6; padding: 20px 25px; border-radius: 12px; margin-bottom: 25px; text-align: justify; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+    <h3 style="color: #b3126a; margin-top: 0;">3. JavaScript (JS)</h3>
+    <p style="line-height: 1.8; color: #333;">
+      JavaScript adalah “otak” yang membuat website jadi hidup dan interaktif. Kalau HTML hanya menampilkan, dan CSS hanya mempercantik, maka JavaScript membuat semuanya bisa beraksi. 
+      Contohnya seperti tombol yang bisa diklik, form yang bisa memvalidasi input, atau efek animasi saat pengguna berinteraksi dengan halaman. 
+      JS juga bisa terhubung dengan server, membuat web menjadi dinamis dan responsif seperti website modern pada umumnya.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- CARA MEMBUAT WEBSITE (VERSI CANTIK & RAPI) -->
+<section id="cara-website" style="background-color: #fff8fc; padding: 50px 60px; border-radius: 20px; margin-top: 60px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); max-width: 900px; margin-left: auto; margin-right: auto;">
+  <h2 style="color: #b3126a; text-align: center; margin-bottom: 35px; font-size: 28px; letter-spacing: 0.5px;">✨ Cara Membuat Website Sederhana ✨</h2>
+
+  <div style="text-align: justify; line-height: 1.9; font-size: 16.5px; color: #333;">
+    
+    <div style="background-color: #ffeaf4; border-left: 6px solid #b3126a; padding: 18px 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+      <p>
+        <b>1. Menentukan Tujuan Website</b><br>
+        Sebelum mulai membuat website, tentukan dulu apa tujuan kamu membuatnya. Misalnya untuk portofolio pribadi, toko online, blog, atau profil organisasi. Dengan mengetahui tujuan, kamu bisa lebih mudah menentukan tampilan dan fitur yang dibutuhkan.
+      </p>
+    </div>
+
+    <div style="background-color: #e9f7ff; border-left: 6px solid #4b9fdc; padding: 18px 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+      <p>
+        <b>2. Membuat Struktur Dasar dengan HTML</b><br>
+        Setelah tahu tujuannya, langkah pertama adalah membuat kerangka website menggunakan HTML. Di sini kamu menentukan bagian seperti header, paragraf, gambar, tautan, atau tabel. Contohnya: bagian atas untuk judul, bagian tengah untuk isi, dan bagian bawah untuk footer.
+      </p>
+    </div>
+
+    <div style="background-color: #fff7e6; border-left: 6px solid #f5b342; padding: 18px 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+      <p>
+        <b>3. Mendesain Tampilan Menggunakan CSS</b><br>
+        Setelah struktur selesai, gunakan CSS untuk mempercantik tampilan website. Kamu bisa mengatur warna latar, ukuran huruf, tata letak, dan gaya visual lainnya agar halaman web terlihat menarik dan nyaman dilihat. CSS juga membantu agar tampilan website tetap rapi di layar laptop maupun handphone.
+      </p>
+    </div>
+
+    <div style="background-color: #f0ffee; border-left: 6px solid #63b36a; padding: 18px 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+      <p>
+        <b>4. Menambahkan Interaksi dengan JavaScript</b><br>
+        Langkah selanjutnya adalah membuat website lebih interaktif dengan JavaScript. Misalnya membuat tombol yang bisa diklik, efek animasi, atau menampilkan pesan otomatis. JavaScript membantu website menjadi lebih dinamis dan terasa hidup.
+      </p>
+    </div>
+
+    <div style="background-color: #f8edff; border-left: 6px solid #8b5bd1; padding: 18px 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+      <p>
+        <b>5. Menyimpan dan Menjalankan Website</b><br>
+        Setelah semuanya selesai, simpan file website kamu dengan ekstensi <b>.html</b> (misalnya <i>index.html</i>) dan buka melalui browser seperti Chrome atau Edge untuk melihat hasilnya. Jika tampilannya sudah sesuai, kamu bisa melanjutkan ke tahap berikutnya yaitu mengunggah website ke internet.
+      </p>
+    </div>
+
+    <div style="background-color: #eaf9f2; border-left: 6px solid #2fa572; padding: 18px 20px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+      <p>
+        <b>6. Mengunggah Website ke Internet</b><br>
+        Supaya website bisa diakses oleh orang lain, unggah file-nya ke layanan hosting seperti <b>Vercel</b>, <b>Netlify</b>, atau <b>GitHub Pages</b>. Setelah itu kamu akan mendapatkan alamat (URL) yang bisa dibagikan ke siapa pun. Dengan begitu, website kamu sudah resmi online dan siap digunakan!
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- JADWAL PERKULIAHAN (ASLI) -->
+  <section id="jadwal">
+    <h2>Jadwal Perkuliahan</h2>
+    <table>
+      <tr>
+        <th>Mata Kuliah</th>
+        <th>Hari / Jam</th>
+        <th>Dosen</th>
+      </tr>
+      <tr>
+        <td><p>IELTS Preparation</p><p>Pengantar Kewirausahaan</p></td>
+        <td><p>Selasa / 08.20 - 10.00</p><p>Selasa / 10.30 - 13.00</p></td>
+        <td><p>Drs. Yulianus Harefa GradDipEd TESOL., MEd TESOL</p><p>Walad Altsani HR SE., M.Ec.</p></td>
+      </tr>
+      <tr>
+        <td><p>Basis Data</p><p>Wirausaha Digital</p></td>
+        <td><p>Rabu / 10.30 - 13.00</p><p>Rabu / 14.10 - 15.30</p></td>
+        <td><p>Dr. Dewi Sartika Br Ginting S.Kom., M.Kom</p><p>Dr. T. Henny Febriana Harumy S.Kom., M.Kom</p></td>
+      </tr>
+      <tr>
+        <td><p>Struktur Data</p><p>Pemrograman Web</p><p>Kecerdasan Buatan</p></td>
+        <td><p>Kamis / 08.00 - 10.30</p><p>Kamis / 12.10 - 14.40</p><p>Kamis / 13.00 - 15.30</p></td>
+        <td><p>Anandhini Medianty Nababan S.Kom., M.T</p><p>Dr. Dewi Sartika Br Ginting S.Kom., M.Kom</p><p>Dr. Amalia S.T., M.T.</p></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- KESAN & PESAN (VERSI CANTIK & RAPI) -->
+<section id="kesanpesan" style="background-color: #fff8fc; padding: 50px 60px; border-radius: 20px; margin-top: 60px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); max-width: 900px; margin-left: auto; margin-right: auto;">
+  <h2 style="color: #b3126a; text-align: center; margin-bottom: 30px; font-size: 28px; letter-spacing: 0.5px;">🌸 Kesan & Pesan 🌸</h2>
+  
+  <div style="background-color: #ffeaf4; border-left: 6px solid #b3126a; padding: 25px 28px; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); line-height: 1.9; font-size: 16.5px; color: #333; text-align: justify;">
+    <p>
+      Selama mengikuti pembelajaran <b>Pemrograman Website</b> bersama <b>Bu Dewi</b>, saya merasa proses belajarnya sangat menyenangkan dan tidak membosankan. 
+      Suasana kelas selalu dibuat santai, tapi tetap fokus pada materi. 
+      Bu Dewi mengajarkan konsep dasar web dengan cara yang mudah dipahami, mulai dari <b>HTML</b>, <b>CSS</b>, sampai <b>JavaScript</b>. 
+      Setiap pertemuan terasa berprogres — dari hanya membuat tampilan sederhana sampai bisa menghasilkan website yang lebih menarik dan interaktif.
+    </p>
+
+    <p>
+      Bu Dewi juga sangat sabar ketika menjelaskan, terutama saat kami mengalami kesulitan atau error di kode. 
+      Beliau selalu memberikan contoh nyata dan tips praktis yang membantu kami memahami cara kerja struktur web secara lebih mendalam. 
+      Cara penyampaiannya yang ramah dan terbuka juga membuat suasana belajar terasa nyaman, sehingga kami tidak sungkan untuk bertanya.
+    </p>
+
+    <p>
+      Secara keseluruhan, belajar pemrograman web bersama Bu Dewi memberikan pengalaman yang berharga. 
+      Selain menambah pengetahuan teknis, pembelajaran ini juga menumbuhkan semangat dan kepercayaan diri untuk terus berkembang di dunia <i>web development</i>. 
+      Terima kasih banyak, Bu Dewi, atas ilmu, kesabaran, dan bimbingannya selama ini! 💐
+    </p>
+  </div>
+</section>
+
+
+  <!-- SOSIAL MEDIA (VERSI CANTIK & RAPI) -->
+<section id="sosmed" style="background-color: #fff8fc; padding: 50px 60px; border-radius: 20px; margin-top: 60px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); text-align: center;">
+  <h2 style="color: #b3126a; margin-bottom: 35px; font-size: 28px; letter-spacing: 0.5px;">✨ Sosial Media ✨</h2>
+
+  <div class="sosmed-container" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/alyadfr?igsh=ZWk3YjczeTcwd2tm&utm_source=qr" target="_blank" 
+       style="background-color: #ffeaf4; padding: 18px 25px; border-radius: 16px; text-decoration: none; color: #b3126a; font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: all 0.3s ease;">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" width="30" height="30">
+      Instagram
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/alya-defira-subiantoro-54435431a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" 
+       style="background-color: #eaf4ff; padding: 18px 25px; border-radius: 16px; text-decoration: none; color: #0a66c2; font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: all 0.3s ease;">
+      <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" width="30" height="30">
+      LinkedIn
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:email@example.com" 
+       style="background-color: #fff7e6; padding: 18px 25px; border-radius: 16px; text-decoration: none; color: #e68900; font-weight: 600; font-size: 17px; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: all 0.3s ease;">
+      <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" width="30" height="30">
+      Email
+    </a>
+  </div>
+
+  <p style="margin-top: 35px; color: #555; font-size: 15.5px;">Yuk, terhubung dengan saya di media sosial! 🌷</p>
+</section>
+
+
+  <!-- =================== SPOTIFY MODAL (ditambahkan) =================== -->
+  <!-- Sticky button to open Spotify modal -->
+  <div class="music-sticky" id="openSpotify" title="Putar Invisible String - Taylor Swift">
+    <img src="https://storage.googleapis.com/pr-newsroom-wp/1/2018/11/Spotify_Logo_CMYK_Green.png" alt="spotify logo">
+    <div class="label">Putar: Invisible String</div>
+  </div>
+
+  <!-- Modal with Spotify Embed -->
+  <div id="spotifyModal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Spotify player">
+      <button class="close" id="closeSpotify" title="Tutup">&times;</button>
+      <h2>Invisible String — Taylor Swift</h2>
+      <p>Putar lagu di Spotify (klik play di player). Kamu harus masuk ke akun Spotify untuk stream penuh.</p>
+      <!-- EMBED SPOTIFY: Invisible String (official track embed) -->
+      <!-- Source: Spotify track page for Invisible String. Replace if you want different version. -->
+      <iframe src="https://open.spotify.com/embed/track/2Uoesc7DCQIE58OECSTYtF"
+              width="100%" height="380" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+      <p style="font-size:12px; margin-top:8px; color:#666;">Jika player tidak muncul, coba buka di aplikasi Spotify atau klik tautan lagu di Spotify.</p>
+    </div>
+  </div>
+
+  <!-- =================== SCRIPTS (preserve original + added behavior) =================== -->
+  <script>
+    /* ---------------- original scripts (preserved) ---------------- */
+    // Efek ketik untuk nama
+    const namaElement = document.getElementById("nama");
+    const teks = namaElement ? namaElement.textContent : "";
+    if (namaElement) {
+      namaElement.textContent = "";
+      let i = 0;
+      function ketik() {
+        if (i < teks.length) {
+          namaElement.textContent += teks.charAt(i);
+          i++;
+          setTimeout(ketik, 100);
+        }
+      }
+      window.addEventListener('load', ketik);
+    }
+
+    // Modal popup foto (preserved)
+    const profilePic = document.getElementById("profilePic");
+    const popup = document.getElementById("popup");
+    const closeBtn = document.getElementById("closeBtn");
+    if (profilePic && popup && closeBtn) {
+      profilePic.onclick = () => popup.style.display = "flex";
+      closeBtn.onclick = () => popup.style.display = "none";
+      window.onclick = (e) => { if (e.target === popup) popup.style.display = "none"; };
+    }
+
+    // Efek interaktif: foto ikut gerak mouse (preserved, but keep safe guards)
+    const header = document.querySelector(".header");
+    if (header && profilePic) {
+      header.addEventListener("mousemove", (e) => {
+        const r = profilePic.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width/2;
+        const y = e.clientY - r.top - r.height/2;
+        const rotateX = (y / r.height) * 15;
+        const rotateY = (x / r.width) * -15;
+        profilePic.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        profilePic.style.boxShadow = `${-x / 10}px ${y / 10}px 30px rgba(214, 51, 132, 0.4)`;
+      });
+      header.addEventListener("mouseleave", () => {
+        profilePic.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+        profilePic.style.boxShadow = "0 6px 18px rgba(0,0,0,0.25)";
+      });
+    }
+
+    /* ---------------- added scripts (background + spotify modal) ---------------- */
+
+    // No change to original content — create subtle extra animations on background bubbles: randomize timings for natural feel
+    (function initBubbles(){
+      const nodes = document.querySelectorAll('.background-bubble .b');
+      nodes.forEach((n, i) => {
+        // randomize left a bit, duration & delay already in CSS but tweak inline for variety
+        n.style.left = (parseFloat(getComputedStyle(n).left)|| (10*i) ) + (Math.random()*8 - 4) + '%';
+        n.style.animationDuration = (20 + Math.random()*12) + 's';
+        n.style.animationDelay = (Math.random()*6) + 's';
+      });
+    })();
+
+    // Spotify modal open/close (sticky button)
+    const openSpotify = document.getElementById('openSpotify');
+    const spotifyModal = document.getElementById('spotifyModal');
+    const closeSpotify = document.getElementById('closeSpotify');
+
+    if (openSpotify && spotifyModal && closeSpotify) {
+      openSpotify.addEventListener('click', () => {
+        spotifyModal.style.display = 'flex';
+        spotifyModal.setAttribute('aria-hidden','false');
+      });
+      closeSpotify.addEventListener('click', () => {
+        spotifyModal.style.display = 'none';
+        spotifyModal.setAttribute('aria-hidden','true');
+        // stop playback by resetting iframe src (works as a simple pause for the embed)
+        const iframe = spotifyModal.querySelector('iframe');
+        if (iframe) {
+          const src = iframe.src;
+          iframe.src = src; // reloading iframe will stop audio
+        }
+      });
+      // close on outside click
+      window.addEventListener('click', (e) => {
+        if (e.target === spotifyModal) {
+          spotifyModal.style.display = 'none';
+          spotifyModal.setAttribute('aria-hidden','true');
+          const iframe = spotifyModal.querySelector('iframe');
+          if (iframe) { iframe.src = iframe.src; }
+        }
+      });
+    }
+
+    // Accessibility: close modal with ESC
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (spotifyModal && spotifyModal.style.display === 'flex') {
+          spotifyModal.style.display = 'none';
+          spotifyModal.setAttribute('aria-hidden','true');
+          const iframe = spotifyModal.querySelector('iframe');
+          if (iframe) iframe.src = iframe.src;
+        }
+        if (popup && popup.style.display === 'flex') popup.style.display = 'none';
+      }
+    });
+
+    // Optional: clicking gallery image opens it in modal (reuse popup modal for profile to preview gallery)
+    (function galleryPreview(){
+      const galleryImgs = document.querySelectorAll('#galeri .gallery-grid img');
+      galleryImgs.forEach(img => {
+        img.addEventListener('click', () => {
+          // Use popup modal (profile) as simple image preview (keeps original modal structure)
+          if (popup && popup.querySelector('.modal-content')) {
+            const modalImg = popup.querySelector('.modal-content img');
+            const title = popup.querySelector('.modal-content h2');
+            const para = popup.querySelector('.modal-content p');
+            modalImg.src = img.src;
+            title.textContent = 'Galeri Hobi';
+            para.textContent = '';
+            popup.style.display = 'flex';
+          }
+        });
+      });
+    })();
+
+  </script>
+</body>
+</html>
